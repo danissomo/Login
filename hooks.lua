@@ -29,14 +29,14 @@ function OnChat(a_Player, a_Message)
 		a_Player:SendMessage(
 			cCompositeChat()
 			:AddTextPart("Please use ")
-			:AddSuggestCommandPart("/login", "/login", "u")
+			:AddSuggestCommandPart("/login <password>", "/login", "n")
 			:AddTextPart(" first before trying to chat.")
 		)
 	else
 		a_Player:SendMessage(
 			cCompositeChat()
 			:AddTextPart("Please ")
-			:AddSuggestCommandPart("register", "/register", "u")
+			:AddSuggestCommandPart("/register <password> <confirmpassword>", "/register", "n")
 			:AddTextPart(" first before trying to chat.")
 		)
 	end
@@ -63,7 +63,7 @@ function OnExecuteCommand(a_Player, a_Command)
 			a_Player:SendMessage(
 				cCompositeChat()
 				:AddTextPart("Please use ")
-				:AddSuggestCommandPart("/login", "/login", "u")
+				:AddSuggestCommandPart("/login <password>", "/login", "n")
 				:AddTextPart(" first before trying to execute a command.")
 			)
 			return true
@@ -78,7 +78,7 @@ function OnExecuteCommand(a_Player, a_Command)
 	a_Player:SendMessage(
 		cCompositeChat()
 		:AddTextPart("Please use ")
-		:AddSuggestCommandPart("/register", "/register", "u")
+		:AddSuggestCommandPart("/register <password> <confirmpassword>", "/register", "n")
 		:AddTextPart(" first before trying to execute a command.")
 	)
 	return true
@@ -110,7 +110,7 @@ function OnPlayerLeftClick(a_Player, a_BlockX, a_BlockY, a_BlockZ, a_BlockFace, 
 	a_Player:SendMessage(
 		cCompositeChat()
 		:AddTextPart("Please use ")
-		:AddSuggestCommandPart("/login", "/login", "u")
+		:AddSuggestCommandPart("/login <password>", "/login", "n")
 		:AddTextPart(" first.")
 	)
 	return true
@@ -157,7 +157,7 @@ function OnPlayerRightClick(a_Player, a_BlockX, a_BlockY, a_BlockZ, a_BlockFace,
 	a_Player:SendMessage(
 		cCompositeChat()
 		:AddTextPart("Please use ")
-		:AddSuggestCommandPart("/login", "/login", "u")
+		:AddSuggestCommandPart("/login <password>", "/login", "n")
 		:AddTextPart(" first.")
 	)
 	return true

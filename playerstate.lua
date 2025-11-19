@@ -27,7 +27,7 @@ function cPlayerState:new(a_Player, a_IsLoggedIn)
 	Obj.m_IsLoggedIn  = a_IsLoggedIn
 	Obj.m_StartPos    = Vector3f(a_Player:GetPosition())
 	Obj.m_Teleporting = false
-	Obj.m_MessageTick = g_Config.LoginMessageTime
+	Obj.m_MessageTick = 0
 	
 	if (not a_IsLoggedIn) then
 		local World = a_Player:GetWorld()
@@ -85,16 +85,16 @@ function cPlayerState:TickMessage()
 	end
 	
 	self.m_MessageTick = self.m_MessageTick - 1
-	if (self.m_MessageTick ~= 0) then
+	if (self.m_MessageTick > 0) then
 		-- Not enough time has passed to send a new message
 		return
 	end
 	
 	local Message
 	if (self:Exists()) then
-		Message = cCompositeChat():AddTextPart("Please login by using "):AddSuggestCommandPart("/login", "/login", "u")
+		Message = cCompositeChat():AddTextPart("Please login by using "):AddSuggestCommandPart("/login <password>", "/login", "n")
 	else
-		Message = cCompositeChat():AddTextPart("Please register by using "):AddSuggestCommandPart("/register", "/register", "u")
+		Message = cCompositeChat():AddTextPart("Please register by using "):AddSuggestCommandPart("/register <password> <confirmpassword>", "/register", "n")
 	end
 	
 	self.m_MessageTick = g_Config.LoginMessageTime
